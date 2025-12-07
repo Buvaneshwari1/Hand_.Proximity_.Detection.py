@@ -1,0 +1,65 @@
+# Fun Hand Tracking - Danger Detection
+
+## 1. Introduction & Objective**
+
+This project tracks your hand in real time using your webcam and detects when it approaches a designated danger zone.
+**Objective:** Alert the user visually and audibly when their hand enters a "danger area," making it a fun and interactive hand-tracking demonstration.
+
+
+
+## 2. Features & Requirements**
+
+**Features:**
+
+* Real-time hand tracking using OpenCV.
+* Danger and warning alerts:
+
+  SAFE → Hand is far from the object.
+  WARNING → Hand is near the object.
+  DANGER → Hand is inside the object, triggers sound and particle effects.
+* FPS display and video recording of the session.
+* Visual particle effects when danger is detected.
+
+**Requirements:**
+
+* Python 3.x
+* Libraries:
+
+  opencv-python
+  numpy
+  playsound
+* A webcam.
+* danger.wav sound file (included in the project folder).
+
+## **3. How to Run**
+
+1. Make sure Python 3.x is installed.
+2. Install required libraries:
+
+```bash
+pip install opencv-python numpy playsound
+```
+
+3. Place `danger.wav` in the same folder as the code.
+4. Run the script:
+
+```bash
+python hand_tracking_danger.py
+```
+
+5. Press **Esc** to exit.
+6. The program saves the session video as `hand_proximity_demo.mp4`.
+
+---
+
+## 4. How it Works
+
+1. The webcam captures real-time video frames.
+2. The program detects skin color using HSV color space to isolate the hand.
+3. Fingertip detection is performed using contours and convexity defects.
+4. The program checks if the hand is inside or near a predefined rectangle:
+
+   * SAFE → Green rectangle
+   * WARNING → Orange rectangle
+   * DANGER → Red rectangle with particle effects and danger sound
+5. Frames are written to a video file while displaying live feedback on screen.
